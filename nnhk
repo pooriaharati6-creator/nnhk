@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>جاگیزینی خودرو | سامانه رسمی استعلام</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-soft: rgba(37,99,235,.1);
+      --success: #16a34a;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 20px 40px rgba(15,23,42,.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Vazirmatn, system-ui, sans-serif;
+      background: linear-gradient(180deg, #f8fafc, #eef2ff);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      width: min(1100px, 94%);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .nav img {
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .nav h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    main {
+      width: min(900px, 94%);
+      margin: 3rem auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: .6rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: .5rem;
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      padding: .9rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    button {
+      margin-top: 1.3rem;
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover { opacity: .9; }
+
+    .loading {
+      display: none;
+      margin-top: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      margin-top: 2rem;
+      border-collapse: collapse;
+      display: none;
+    }
+
+    th, td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      width: 45%;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .status {
+      display: inline-block;
+      padding: .3rem .8rem;
+      border-radius: 999px;
+      background: rgba(22,163,74,.15);
+      color: var(--success);
+      font-size: .85rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+      padding: 2rem 1rem;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <img src="logo.jpg" alt="نوسازی ناوگان و اسقاط خودروهای فرسوده">
+    <h1>سامانه جاگیزینی خودرو</h1>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h2>سامانه استعلام خودروی جایگزینی</h2>
+    <p>استعلام وضعیت ثبت‌نام با کد ملی</p>
+  </div>
+
+  <div class="card">
+    <label>کد ملی</label>
+    <input id="nationalCode" maxlength="10" placeholder="کد ملی ۱۰ رقمی">
+    <button onclick="inquiry()">استعلام وضعیت</button>
+
+    <div class="loading" id="loading">در حال بررسی اطلاعات...</div>
+
+    <table id="result">
+      <tr><th>وضعیت پرونده</th><td><span class="status">فعال</span></td></tr>
+      <tr><th>تاریخ ثبت‌نام</th><td>1403/08/23</td></tr>
+      <tr><th>نوع خودرو</th><td>نامشخص</td></tr>
+      <tr><th>مبلغ پیش‌واریز</th><td>2,830,000 تومان</td></tr>
+      <tr><th>زمان باز شدن درگاه</th><td>اواخر دی ماه 1404</td></tr>
+    </table>
+  </div>
+</main>
+
+<footer>
+  © 1404 | سامانه جاگیزینی خودرو
+</footer>
+
+<script>
+  function inquiry() {
+    const code = document.getElementById('nationalCode').value;
+    if (!/^\d{10}$/.test(code)) {
+      alert('کد ملی معتبر وارد کنید');
+      return;
+    }
+
+    document.getElementById('result').style.display = 'none';
+    const loading = document.getElementById('loading');
+    loading.style.display = 'block';
+
+    setTimeout(() => {
+      loading.style.display = 'none';
+      document.getElementById('result').style.display = 'table';
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
